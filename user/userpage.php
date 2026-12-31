@@ -465,7 +465,7 @@ $filtersActive = $search !== '' || $statusFilter !== '' || $priorityFilter !== '
         .view-button { display: inline-flex; min-height: 37px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(107, 154, 255, .3); border-radius: 10px; color: #dce6ff; background: rgba(51, 117, 245, .12); font-size: var(--text-label); font-weight: 700; }
         .view-button:hover { color: #fff; border-color: var(--blue-light); background: rgba(51, 117, 245, .23); }
         .empty-state { display: grid; min-height: 330px; place-items: center; padding: 35px; border: 1px dashed var(--line-strong); border-radius: 18px; background: rgba(17, 24, 68, .58); text-align: center; }
-        .empty-state i { display: grid; width: 65px; height: 65px; margin: 0 auto 14px; place-items: center; border-radius: 20px; color: var(--blue-light); background: rgba(51, 117, 245, .11); font-size: 31px; }
+        .empty-state > div > i { display: grid; width: 65px; height: 65px; margin: 0 auto 14px; place-items: center; border-radius: 20px; color: var(--blue-light); background: rgba(51, 117, 245, .11); font-size: 31px; }
         .empty-state h2 { font-size: 17px; }
         .empty-state p { max-width: 390px; margin: 6px auto 16px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.7; }
         .page-footer { margin-top: 38px; padding: 20px 2px 3px; border-top: 1px solid rgba(151, 166, 210, .11); color: #94a0c6; font-size: var(--text-meta); text-align: center; }
