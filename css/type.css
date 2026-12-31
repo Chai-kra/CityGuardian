@@ -1,0 +1,21 @@
+/* Shared type scale. Rem units, so text follows the visitor's browser setting. */
+:root {
+    --text-meta: .75rem;     /* dates, badges, captions */
+    --text-label: .8125rem;  /* field labels, small buttons, hints */
+    --text-ui: .875rem;      /* controls, navigation, supporting copy */
+    --text-body: 1rem;       /* reading text and form inputs */
+    --text-control: .875rem; /* filters and menus; 1rem on phones, where smaller inputs make iOS zoom */
+    --text-title: 1.125rem;  /* card and section titles */
+}
+
+@media (max-width: 900px) {
+    :root { --text-control: 1rem; }
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Digits that change or line up keep equal widths. */
+.case-count, .submission-count, .department-total, .legend-value, .result-count,
+.map-count, .summary-copy strong, .donut-inner strong, .progress-top span,
+.timeline-date, .submitted-date, .case-top { font-variant-numeric: tabular-nums; }

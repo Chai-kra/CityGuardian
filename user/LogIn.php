@@ -242,8 +242,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/type.css?v=2">
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/auth.css?v=2">
 </head>
 <body class="auth-page">
     <div class="auth-layout">
@@ -256,7 +257,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="showcase-copy">
                 <span class="auth-badge"><i class="bx bx-pulse"></i> Smarter city reporting</span>
                 <h1 id="showcase-title">Help make every neighbourhood safer and better.</h1>
-                <p>Report local issues, follow their progress and receive clear updates from the responsible department.</p>
+                <p>Report local issues with a photo and location, then follow their progress in your account.</p>
 
                 <div class="auth-benefits">
                     <div class="benefit-item">
@@ -285,8 +286,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <div class="auth-heading">
                     <span class="auth-eyebrow">Welcome back</span>
-                    <h2>Log in to your account</h2>
-                    <p>Enter your details to continue to the city portal.</p>
+                    <h2>Log in</h2>
+                    <p>Log in to your AI City Guardian account.</p>
                 </div>
 
                 <?php if ($error !== ""): ?>
@@ -351,6 +352,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </form>
 
                 <p class="auth-register">New to AI City Guardian? <a href="Register.php">Create an account</a></p>
+                <p class="site-notice">
+                    <i class="bx bx-info-circle"></i>
+                    <span>AI City Guardian is an independent project. It is not an official government website. Never use your bank, email or government password here.</span>
+                </p>
             </div>
         </main>
     </div>

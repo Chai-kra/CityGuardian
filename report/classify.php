@@ -2,10 +2,6 @@
 require_once "../db.php"; // gives us $geminiApiKey
 
 function generateAIDescription($imagePath, $userLocation = '') {
-    global $geminiApiKey;
- 
-    $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=$geminiApiKey";
- 
     $imageData = base64_encode(file_get_contents($imagePath));
     $mimeType = mime_content_type($imagePath);
  
@@ -47,7 +43,7 @@ function generateAIDescription($imagePath, $userLocation = '') {
         ]
     ];
  
-    $result = callGemini($url, $data);
+    $result = callGemini($data);
     if (isset($result['error'])) {
         return $result;
     }
@@ -59,10 +55,6 @@ function generateAIDescription($imagePath, $userLocation = '') {
 }
 
 function classifyIssue($imagePath, $aiDescription, $userLocation = '') {
-    global $geminiApiKey;
-
-    $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=$geminiApiKey";
-
     $imageData = base64_encode(file_get_contents($imagePath));
     $mimeType = mime_content_type($imagePath);
 
@@ -171,30 +163,60 @@ function classifyIssue($imagePath, $aiDescription, $userLocation = '') {
         ]
     ];
 
-    return callGemini($url, $data);
+    return callGemini($data);
 }
 
-function callGemini($url, $data) {
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
- 
-    $response = curl_exec($ch);
- 
-    if (curl_errno($ch)) {
-        $error = curl_error($ch);
+// Tried in order. If Google reports that a model is busy, the next one is used.
+const GEMINI_MODELS = [
+    "gemini-3.5-flash" => 15, // model => seconds to wait for an answer
+    "gemini-3.5-flash-lite" => 15,
+    "gemini-2.5-flash" => 15,
+];
+
+function callGemini($data) {
+    global $geminiApiKey;
+
+    $payload = json_encode($data);
+    $text = null;
+    $error = "No response text";
+
+    foreach (GEMINI_MODELS as $model => $timeout) {
+        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 8);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "Content-Type: application/json",
+            "x-goog-api-key: " . $geminiApiKey
+        ]);
+
+        $response = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
         curl_close($ch);
-        return ["error" => $error];
+
+        $decoded = is_string($response) ? json_decode($response, true) : null;
+        $text = $decoded['candidates'][0]['content']['parts'][0]['text'] ?? null;
+
+        if ($text) {
+            break;
+        }
+
+        $error = $curlError !== ""
+            ? $curlError
+            : "Gemini error $status: " . ($decoded['error']['message'] ?? "No response text");
+        error_log("CityGuardian AI ($model): $error");
+
+        // A rejected key or request fails the same way on every model.
+        if (in_array($status, [400, 401, 403], true)) {
+            break;
+        }
     }
-    curl_close($ch);
- 
-    $decoded = json_decode($response, true);
-    $text = $decoded['candidates'][0]['content']['parts'][0]['text'] ?? null;
- 
+
     if (!$text) {
-        return ["error" => "No response text", "raw" => $decoded];
+        return ["error" => $error];
     }
  
     $text = preg_replace('/```json|```/', '', $text);

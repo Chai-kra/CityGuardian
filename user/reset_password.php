@@ -8,12 +8,16 @@ if (empty($token)) {
 }
 
 // 1. Check token validity
-$stmt = $conn->prepare("SELECT id FROM users WHERE reset_token=?");
+$stmt = $conn->prepare("SELECT id, reset_expires FROM users WHERE reset_token=?");
 $stmt->bind_param("s", $token);
 $stmt->execute();
 $result = $stmt->get_result();
 
-if ($result->num_rows !== 1) {
+$resetRequest = $result->fetch_assoc();
+
+// Compared in PHP because forgot_password.php sets the expiry with PHP's clock,
+// which can be in a different timezone from the database.
+if (!$resetRequest || strtotime((string) $resetRequest['reset_expires']) <= time()) {
     die("Token is invalid or expired.");
 }
 
@@ -53,7 +57,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/type.css?v=2">
+    <link rel="stylesheet" href="../css/style.css?v=2">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 

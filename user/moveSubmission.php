@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/adminAccess.php';
 
 header('Content-Type: application/json');
 
@@ -34,6 +35,10 @@ if (
         'Unauthorized.',
         401
     );
+}
+
+if (isDemoAdmin()) {
+    response(false, DEMO_ADMIN_MESSAGE, 403);
 }
 
 

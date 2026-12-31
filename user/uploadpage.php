@@ -34,6 +34,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/type.css?v=2">
     <style>
         :root {
             --navy-950: #090f32;
@@ -83,7 +84,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             background: rgba(24, 34, 79, .98);
             transition: transform .22s ease;
         }
-        .brand { display: flex; align-items: center; gap: 12px; padding: 3px 7px 30px; font-size: 20px; font-weight: 700; letter-spacing: -.04em; }
+        .brand { display: flex; align-items: center; gap: 12px; padding: 3px 7px 30px; font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
         .brand-mark {
             display: grid;
             width: 42px;
@@ -95,7 +96,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             box-shadow: 0 10px 24px rgba(51, 117, 245, .3);
             font-size: 22px;
         }
-        .nav-label { padding: 8px 12px 10px; color: #7180aa; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .nav-label { padding: 8px 12px 10px; color: #94a0c6; font-size: var(--text-meta); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
         .sidebar-nav { display: grid; gap: 9px; }
         .nav-link {
             display: flex;
@@ -106,7 +107,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             border: 1px solid transparent;
             border-radius: 14px;
             color: #b5bfdc;
-            font-size: 14px;
+            font-size: var(--text-ui);
             font-weight: 600;
             transition: .18s ease;
         }
@@ -115,8 +116,8 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         .nav-link.active { color: #fff; border-color: rgba(255, 255, 255, .36); background: linear-gradient(135deg, #397af8, #2863df); box-shadow: 0 12px 28px rgba(21, 84, 220, .27); }
         .sidebar-help { margin-top: 24px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .035); }
         .sidebar-help i { color: var(--amber); font-size: 20px; }
-        .sidebar-help strong { display: block; margin: 7px 0 4px; font-size: 12px; }
-        .sidebar-help p { color: #7e8bb1; font-size: 9px; line-height: 1.6; }
+        .sidebar-help strong { display: block; margin: 7px 0 4px; font-size: var(--text-ui); }
+        .sidebar-help p { color: #94a0c6; font-size: var(--text-label); line-height: 1.6; }
         .sidebar-footer { position: relative; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(151, 166, 210, .14); }
         .profile-button {
             display: grid;
@@ -135,8 +136,8 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         .profile-button:hover, .profile-button[aria-expanded='true'] { color: #fff; border-color: var(--line); background: rgba(255, 255, 255, .05); }
         .profile-avatar { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(107, 154, 255, .42); border-radius: 12px; color: #fff; background: rgba(51, 117, 245, .2); font-weight: 700; }
         .profile-copy { display: grid; min-width: 0; gap: 1px; }
-        .profile-copy strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-        .profile-copy small { color: #7f8db4; font-size: 9px; }
+        .profile-copy strong { overflow: hidden; font-size: var(--text-ui); text-overflow: ellipsis; white-space: nowrap; }
+        .profile-copy small { color: #94a0c6; font-size: var(--text-meta); }
         .profile-button > i { font-size: 18px; transition: transform .18s ease; }
         .profile-button[aria-expanded='true'] > i { transform: rotate(180deg); }
         .profile-menu {
@@ -155,16 +156,16 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             transition: .18s ease;
         }
         .profile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); }
-        .profile-menu a { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 9px; color: #ffc3cb; font-size: 12px; font-weight: 600; }
+        .profile-menu a { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 9px; color: #ffc3cb; font-size: var(--text-ui); font-weight: 600; }
         .profile-menu a:hover { background: rgba(251, 113, 133, .11); }
         .mobile-menu, .sidebar-overlay { display: none; }
         .app-shell { min-height: 100vh; margin-left: var(--sidebar); padding: 36px 42px 24px; }
         .page-header, .page-main, .page-footer { width: min(100%, 1380px); margin-inline: auto; }
         .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
-        .eyebrow { margin-bottom: 7px; color: var(--blue-light); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-        .page-title h1 { font-size: clamp(28px, 3vw, 39px); line-height: 1.15; letter-spacing: -.045em; }
-        .page-title > p:last-child { margin-top: 8px; color: var(--muted); font-size: 13px; }
-        .header-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 15px; border: 1px solid var(--line); border-radius: 12px; color: #c7d0e7; background: rgba(17, 24, 68, .65); font-size: 11px; font-weight: 600; transition: .18s ease; }
+        .eyebrow { margin-bottom: 7px; color: var(--blue-light); font-size: var(--text-meta); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .page-title h1 { font-size: clamp(28px, 3vw, 39px); line-height: 1.15; letter-spacing: -.03em; }
+        .page-title > p:last-child { margin-top: 8px; color: var(--muted); font-size: var(--text-ui); }
+        .header-link { white-space: nowrap; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 15px; border: 1px solid var(--line); border-radius: 12px; color: #c7d0e7; background: rgba(17, 24, 68, .65); font-size: var(--text-ui); font-weight: 600; transition: .18s ease; }
         .header-link:hover { color: #fff; border-color: var(--blue-light); background: rgba(51, 117, 245, .12); }
         .progress-card {
             margin-bottom: 18px;
@@ -175,12 +176,12 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             box-shadow: 0 14px 40px rgba(2, 6, 23, .14);
         }
         .progress-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
-        .progress-top strong { font-size: 12px; }
-        .progress-top span { color: #8e9abe; font-size: 10px; }
+        .progress-top strong { font-size: var(--text-ui); }
+        .progress-top span { color: #8e9abe; font-size: var(--text-label); }
         .progress-track { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .07); }
         .progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), #61a0ff); transition: width .25s ease; }
         .step-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
-        .step { display: flex; align-items: center; gap: 8px; color: #7180aa; font-size: 9px; font-weight: 600; }
+        .step { display: flex; align-items: center; gap: 8px; color: #94a0c6; font-size: var(--text-label); font-weight: 600; }
         .step-number { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, .03); }
         .step.complete { color: #c7d4f1; }
         .step.complete .step-number { color: #fff; border-color: var(--green); background: rgba(52, 211, 153, .14); }
@@ -196,13 +197,13 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
         .heading-main { display: flex; align-items: center; gap: 12px; }
         .heading-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(107, 154, 255, .32); border-radius: 13px; color: var(--blue-light); background: rgba(51, 117, 245, .11); font-size: 20px; }
-        .card-heading h2 { font-size: 15px; letter-spacing: -.02em; }
-        .card-heading p { margin-top: 3px; color: #8491b6; font-size: 9px; line-height: 1.5; }
-        .requirement { padding: 5px 8px; border-radius: 999px; color: #aebae0; background: rgba(255, 255, 255, .05); font-size: 8px; font-weight: 700; text-transform: uppercase; }
+        .card-heading h2 { font-size: var(--text-title); letter-spacing: -.02em; }
+        .card-heading p { margin-top: 3px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.5; }
+        .requirement { padding: 5px 8px; border-radius: 999px; color: #aebae0; background: rgba(255, 255, 255, .05); font-size: var(--text-meta); font-weight: 700; text-transform: uppercase; }
         .requirement.optional { color: #93a5d7; }
-        .field-label { display: block; margin-bottom: 7px; color: #cbd3e8; font-size: 10px; font-weight: 600; }
+        .field-label { display: block; margin-bottom: 7px; color: #cbd3e8; font-size: var(--text-label); font-weight: 600; }
         .input-wrap { position: relative; }
-        .input-wrap > i { position: absolute; top: 50%; left: 14px; color: #7282ad; font-size: 18px; transform: translateY(-50%); }
+        .input-wrap > i { position: absolute; top: 50%; left: 14px; color: #94a0c6; font-size: 18px; transform: translateY(-50%); }
         .text-input, .description-input {
             width: 100%;
             border: 1px solid var(--line);
@@ -211,9 +212,9 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             background: rgba(8, 15, 53, .54);
             transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
         }
-        .text-input { height: 50px; padding: 0 14px 0 42px; border-radius: 13px; font-size: 11px; }
-        .description-input { min-height: 145px; padding: 14px; resize: vertical; border-radius: 13px; font-size: 11px; line-height: 1.7; }
-        .text-input::placeholder, .description-input::placeholder { color: #5f6c94; }
+        .text-input { height: 50px; padding: 0 14px 0 42px; border-radius: 13px; font-size: var(--text-body); }
+        .description-input { min-height: 145px; padding: 14px; resize: vertical; border-radius: 13px; font-size: var(--text-body); line-height: 1.7; }
+        .text-input::placeholder, .description-input::placeholder { color: #94a0c6; }
         .text-input:focus, .description-input:focus { border-color: var(--blue-light); background: rgba(11, 19, 61, .85); box-shadow: 0 0 0 3px rgba(107, 154, 255, .09); }
         .field-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .small-button {
@@ -226,17 +227,17 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             border-radius: 10px;
             color: #c5cee6;
             background: rgba(255, 255, 255, .035);
-            font-size: 9px;
+            font-size: var(--text-label);
             font-weight: 600;
             transition: .18s ease;
         }
         .small-button:hover { color: #fff; border-color: var(--blue-light); background: rgba(51, 117, 245, .12); }
         .small-button.primary { color: #fff; border-color: rgba(107, 154, 255, .42); background: rgba(51, 117, 245, .17); }
-        .status-message { min-height: 18px; margin-top: 8px; color: #8491b5; font-size: 9px; line-height: 1.5; }
+        .status-message { min-height: 18px; margin-top: 8px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.5; }
         .status-message.success { color: var(--green); }
         .status-message.error { color: var(--red); }
         #locationMap { width: 100%; height: 285px; margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #101741; }
-        .map-help { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #6e7ba3; font-size: 8px; }
+        .map-help { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #94a0c6; font-size: var(--text-label); }
         .upload-zone {
             position: relative;
             display: grid;
@@ -253,17 +254,17 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         .upload-zone:hover, .upload-zone.dragging { border-color: var(--blue-light); background: rgba(51, 117, 245, .07); }
         .upload-empty { display: flex; width: 100%; min-height: 281px; align-items: center; justify-content: center; flex-direction: column; padding: 28px; text-align: center; }
         .upload-empty .upload-icon { display: grid; width: 58px; height: 58px; margin: 0 0 13px; padding: 0; place-items: center; border: 1px solid rgba(107, 154, 255, .3); border-radius: 17px; color: var(--blue-light); background: rgba(51, 117, 245, .11); font-size: 28px; }
-        .upload-empty strong { display: block; font-size: 12px; }
-        .upload-empty p { margin-top: 5px; color: #7f8db4; font-size: 9px; line-height: 1.6; }
-        .upload-empty .file-rules { display: inline-block; margin-top: 10px; padding: 5px 8px; border-radius: 999px; color: #7685ad; background: rgba(255, 255, 255, .04); font-size: 8px; }
+        .upload-empty strong { display: block; font-size: var(--text-ui); }
+        .upload-empty p { margin-top: 5px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.6; }
+        .upload-empty .file-rules { display: inline-block; margin-top: 10px; padding: 5px 8px; border-radius: 999px; color: #94a0c6; background: rgba(255, 255, 255, .04); font-size: var(--text-label); }
         .preview-wrap { position: absolute; inset: 0; display: none; background: #080e30; }
         .preview-wrap.visible { display: block; }
         .preview-image { width: 100%; height: 100%; object-fit: contain; }
         .preview-overlay { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 32px 13px 12px; background: linear-gradient(transparent, rgba(3, 7, 27, .92)); }
         .file-info { min-width: 0; text-align: left; }
         .file-info strong, .file-info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .file-info strong { font-size: 9px; }
-        .file-info span { margin-top: 2px; color: #a3aecb; font-size: 8px; }
+        .file-info strong { font-size: var(--text-meta); }
+        .file-info span { margin-top: 2px; color: #a3aecb; font-size: var(--text-meta); }
         .remove-photo { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(251, 113, 133, .36); border-radius: 10px; color: #ffc4cc; background: rgba(251, 113, 133, .12); font-size: 17px; }
         .ai-button {
             display: flex;
@@ -278,31 +279,31 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             color: #fff;
             background: linear-gradient(135deg, #3779f7, #2863df);
             box-shadow: 0 10px 24px rgba(21, 84, 220, .18);
-            font-size: 10px;
+            font-size: var(--text-ui);
             font-weight: 700;
             transition: .18s ease;
         }
         .ai-button:hover:not(:disabled) { background: linear-gradient(135deg, #4d8aff, #3470ec); transform: translateY(-1px); }
         .ai-button:disabled { color: #6f7da5; border-color: var(--line); background: rgba(255, 255, 255, .04); box-shadow: none; cursor: not-allowed; }
-        .description-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 7px; color: #6e7ba3; font-size: 8px; }
+        .description-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 7px; color: #94a0c6; font-size: var(--text-meta); }
         .description-footer span.valid { color: var(--green); }
         .optional-details { margin-top: 21px; padding-top: 20px; border-top: 1px solid var(--line); }
         .optional-details-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
-        .optional-details-heading strong { display: block; color: #d2d9eb; font-size: 11px; }
-        .optional-details-heading p { margin-top: 3px; color: #7f8db4; font-size: 8px; line-height: 1.6; }
+        .optional-details-heading strong { display: block; color: #d2d9eb; font-size: var(--text-ui); }
+        .optional-details-heading p { margin-top: 3px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.6; }
         .extra-details-input { min-height: 105px; }
         .submit-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(17, 24, 68, .75); }
-        .submission-message { min-height: 18px; color: #8e9abc; font-size: 9px; line-height: 1.5; }
+        .submission-message { min-height: 18px; color: #8e9abc; font-size: var(--text-ui); line-height: 1.5; }
         .submission-message.success { color: var(--green); }
         .submission-message.error { color: var(--red); }
         .submit-actions { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
-        .cancel-button, .submit-button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; border-radius: 11px; font-size: 10px; font-weight: 700; transition: .18s ease; }
+        .cancel-button, .submit-button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; border-radius: 11px; font-size: var(--text-ui); font-weight: 700; transition: .18s ease; }
         .cancel-button { border: 1px solid var(--line); color: #b9c3dd; background: rgba(255, 255, 255, .035); }
         .cancel-button:hover { color: #fff; border-color: var(--line-strong); }
         .submit-button { border: 1px solid rgba(255, 255, 255, .14); color: #fff; background: linear-gradient(135deg, #397af8, #2863df); box-shadow: 0 10px 24px rgba(21, 84, 220, .2); }
         .submit-button:hover:not(:disabled) { background: linear-gradient(135deg, #4d8aff, #3470ec); transform: translateY(-1px); }
         .submit-button:disabled { color: #7582a7; border-color: var(--line); background: rgba(255, 255, 255, .05); box-shadow: none; cursor: not-allowed; }
-        .page-footer { margin-top: 38px; padding: 20px 2px 3px; border-top: 1px solid rgba(151, 166, 210, .11); color: #69779f; font-size: 9px; text-align: center; }
+        .page-footer { margin-top: 38px; padding: 20px 2px 3px; border-top: 1px solid rgba(151, 166, 210, .11); color: #94a0c6; font-size: var(--text-meta); text-align: center; }
         .toast {
             position: fixed;
             top: 22px;
@@ -328,8 +329,8 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         .toast i { margin-top: 1px; font-size: 20px; }
         .toast.success i { color: var(--green); }
         .toast.error i { color: var(--red); }
-        .toast strong { display: block; font-size: 10px; }
-        .toast p { margin-top: 3px; color: #9ca8c8; font-size: 8px; line-height: 1.5; }
+        .toast strong { display: block; font-size: var(--text-label); }
+        .toast p { margin-top: 3px; color: #9ca8c8; font-size: var(--text-ui); line-height: 1.5; }
         @media (max-width: 1080px) {
             .report-grid { grid-template-columns: 1fr; }
             .description-card { grid-column: auto; }
@@ -345,7 +346,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
         @media (max-width: 650px) {
             .app-shell { padding-inline: 14px; }
             .page-header { align-items: flex-start; flex-direction: column; }
-            .header-link { width: 100%; justify-content: center; }
+            .header-link { white-space: nowrap; width: 100%; justify-content: center; }
             .step-row { grid-template-columns: 1fr; }
             .form-card { padding: 17px; }
             .card-heading { align-items: flex-start; }
@@ -401,6 +402,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
 
         <main class="page-main">
             <form id="reportForm" action="../report/upload.php" method="post" enctype="multipart/form-data" novalidate>
+                <p role="note" style="margin:0 0 18px;padding:12px 16px;border:1px solid rgba(251,191,36,.4);border-radius:12px;color:#fde9b5;background:rgba(251,191,36,.08);font-size:var(--text-ui);line-height:1.6;"><strong>Reports are public.</strong> This is an open demo, so anyone can view the photo, location and description you submit. Don't include faces, number plates, your home address or other private details.</p>
                 <section class="progress-card" aria-label="Report completion">
                     <div class="progress-top">
                         <strong>Report completion</strong>
