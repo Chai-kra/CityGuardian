@@ -99,8 +99,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/type.css?v=2">
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/auth.css?v=2">
 </head>
 <body class="auth-page">
     <div class="auth-layout">
@@ -223,6 +224,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </form>
 
                 <p class="auth-register">Already have an account? <a href="LogIn.php">Log in</a></p>
+                <p class="site-notice">
+                    <i class="bx bx-info-circle"></i>
+                    <span>AI City Guardian is an independent project. It is not an official government website. Never use your bank, email or government password here.</span>
+                </p>
             </div>
         </main>
     </div>

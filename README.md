@@ -6,16 +6,16 @@
 
 <h2>Admin Email Address & Password</h2>
 
-<p>Since these email address are not actual ones, we are putting them out so anyone can explore our admin page. </p>
+<p>These demo accounts are public so anyone can explore our admin pages. They are view-only, so changes are turned off.</p>
 
 <ul>
-    <li><b>DBKL Engineering Department</b> engineering@dbkl.gov.my</li>
-    <li><b>DBKL Health & Environment Department</b> health.environment@dbkl.gov.my</li>
-    <li><b>DBKL Landscape & Recreation Department</b> landscape@dbkl.gov.my</li>
-    <li><b>JKR</b> jkr@admin.gov.my</li>
-    <li><b>JPS</b> jps@admin.gov.my</li>
-    <li><b>DBKL Solid Waste Management & Public Cleansing Department</b> solidwaste@dbkl.gov.my</li>
-    <li><b>National Admin</b> nationaladmin@cityguardian.gov.my</li>
+    <li><b>DBKL Engineering Department</b> engineering@example.com</li>
+    <li><b>DBKL Health & Environment Department</b> health.environment@example.com</li>
+    <li><b>DBKL Landscape & Recreation Department</b> landscape@example.com</li>
+    <li><b>JKR</b> jkr@example.com</li>
+    <li><b>JPS</b> jps@example.com</li>
+    <li><b>DBKL Solid Waste Management & Public Cleansing Department</b> solidwaste@example.com</li>
+    <li><b>National Admin</b> nationaladmin@example.com</li>
 </ul>
 
 <p><b>password:</b> 123456</p>

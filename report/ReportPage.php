@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../user/adminAccess.php';
 
 if (!isset($_SESSION['id'])) {
     header('Location: ../user/LogIn.php');
@@ -212,7 +213,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $postAction = (string)($_POST['action'] ?? 'status_update');
 
-    if ($postAction === 'assign_report') {
+    if (isDemoAdmin()) {
+        if ($postAction === 'assign_report') {
+            $assignmentError = DEMO_ADMIN_MESSAGE;
+        } else {
+            $formError = DEMO_ADMIN_MESSAGE;
+        }
+    } elseif ($postAction === 'assign_report') {
         if (!$isNationalAdmin) {
             http_response_code(403);
             exit('Only the national administrator can change report routing.');
@@ -649,6 +656,7 @@ $conn->close();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/type.css?v=2">
     <style>
         :root {
             --navy-950: #090f32;
@@ -736,13 +744,13 @@ $conn->close();
             display: block;
             margin-bottom: 4px;
             color: var(--blue-light);
-            font-size: 10px;
+            font-size: var(--text-meta);
             font-weight: 700;
             letter-spacing: .15em;
             text-transform: uppercase;
         }
-        .report-header h1 { font-size: clamp(22px, 3vw, 31px); letter-spacing: -.04em; }
-        .report-header p { margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+        .report-header h1 { font-size: clamp(22px, 3vw, 31px); letter-spacing: -.03em; }
+        .report-header p { margin-top: 4px; color: var(--muted); font-size: var(--text-ui); line-height: 1.6; }
         .header-status {
             display: flex;
             flex: 0 0 auto;
@@ -753,7 +761,7 @@ $conn->close();
             border-radius: 13px;
             background: rgba(255, 255, 255, .035);
         }
-        .header-status > span:first-child { color: #7f8db4; font-size: 9px; font-weight: 600; text-transform: uppercase; }
+        .header-status > span:first-child { color: #94a0c6; font-size: var(--text-meta); font-weight: 600; text-transform: uppercase; }
         .success-message {
             display: flex;
             align-items: center;
@@ -764,7 +772,7 @@ $conn->close();
             border-radius: 13px;
             color: #b8f7dd;
             background: rgba(52, 211, 153, .1);
-            font-size: 11px;
+            font-size: var(--text-ui);
         }
         .success-message i { color: var(--green); font-size: 20px; }
         .content-section {
@@ -793,8 +801,8 @@ $conn->close();
             background: rgba(51, 117, 245, .11);
             font-size: 20px;
         }
-        .section-heading h2 { font-size: 15px; letter-spacing: -.02em; }
-        .section-heading p { margin-top: 3px; color: #8491b6; font-size: 9px; line-height: 1.5; }
+        .section-heading h2 { font-size: var(--text-title); letter-spacing: -.02em; }
+        .section-heading p { margin-top: 3px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.5; }
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -823,8 +831,8 @@ $conn->close();
             display: flex;
             align-items: center;
             gap: 7px;
-            color: #7f8db4;
-            font-size: 9px;
+            color: #94a0c6;
+            font-size: var(--text-meta);
             font-weight: 700;
             letter-spacing: .08em;
             text-transform: uppercase;
@@ -836,20 +844,21 @@ $conn->close();
             align-items: flex-end;
             margin-top: 14px;
             color: #f8faff;
-            font-size: 13px;
+            font-size: var(--text-ui);
             font-weight: 600;
             line-height: 1.55;
             overflow-wrap: anywhere;
         }
         .card-value.large { font-size: 21px; letter-spacing: -.03em; }
         .report-status-badge, .priority-badge {
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             width: fit-content;
             padding: 6px 10px;
             border-radius: 999px;
-            font-size: 10px;
+            font-size: var(--text-meta);
             font-weight: 700;
         }
         .report-status-badge::before {
@@ -890,12 +899,12 @@ $conn->close();
         .narrative-text {
             flex: 1;
             color: #d7def0;
-            font-size: 11px;
+            font-size: var(--text-body);
             line-height: 1.8;
             overflow-wrap: anywhere;
             white-space: normal;
         }
-        .empty-text { color: #6f7ca3; font-style: italic; }
+        .empty-text { color: #94a0c6; font-style: italic; }
         .evidence-card {
             overflow: hidden;
             border: 1px solid var(--line);
@@ -910,8 +919,8 @@ $conn->close();
             padding: 14px 16px;
             border-bottom: 1px solid var(--line);
         }
-        .evidence-header strong { font-size: 11px; }
-        .evidence-header span { color: #7785aa; font-size: 9px; }
+        .evidence-header strong { font-size: var(--text-ui); }
+        .evidence-header span { color: #94a0c6; font-size: var(--text-meta); }
         .evidence-preview {
             position: relative;
             display: grid;
@@ -944,7 +953,7 @@ $conn->close();
             color: #fff;
             background: rgba(5, 10, 35, .78);
             backdrop-filter: blur(7px);
-            font-size: 9px;
+            font-size: var(--text-meta);
             font-weight: 600;
         }
         .empty-evidence {
@@ -952,12 +961,12 @@ $conn->close();
             min-height: 250px;
             place-items: center;
             padding: 30px;
-            color: #6f7ca3;
+            color: #94a0c6;
             text-align: center;
         }
-        .empty-evidence i { display: block; margin-bottom: 9px; color: #52618d; font-size: 42px; }
-        .empty-evidence strong { display: block; color: #8390b5; font-size: 11px; }
-        .empty-evidence p { margin-top: 4px; font-size: 9px; }
+        .empty-evidence i { display: block; margin-bottom: 9px; color: #94a0c6; font-size: 42px; }
+        .empty-evidence strong { display: block; color: #94a0c6; font-size: var(--text-ui); }
+        .empty-evidence p { margin-top: 4px; font-size: var(--text-ui); }
         .status-update-card {
             display: flex;
             align-items: center;
@@ -981,8 +990,8 @@ $conn->close();
             box-shadow: 0 10px 24px rgba(51, 117, 245, .25);
             font-size: 21px;
         }
-        .status-copy h2 { font-size: 14px; }
-        .status-copy p { margin-top: 3px; color: #8491b6; font-size: 9px; line-height: 1.5; }
+        .status-copy h2 { font-size: var(--text-title); }
+        .status-copy p { margin-top: 3px; color: #94a0c6; font-size: var(--text-ui); line-height: 1.5; }
         .status-form { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
         .status-select {
             min-width: 170px;
@@ -993,7 +1002,7 @@ $conn->close();
             outline: 0;
             color: #fff;
             background: var(--navy-900);
-            font-size: 10px;
+            font-size: var(--text-control);
             cursor: pointer;
         }
         .update-status-button {
@@ -1008,7 +1017,7 @@ $conn->close();
             color: #fff;
             background: linear-gradient(135deg, #397af8, #2863df);
             box-shadow: 0 10px 24px rgba(21, 84, 220, .2);
-            font-size: 10px;
+            font-size: var(--text-ui);
             font-weight: 700;
             transition: .18s ease;
         }
@@ -1016,8 +1025,8 @@ $conn->close();
         .page-footer {
             margin-top: 22px;
             padding: 18px 2px 2px;
-            color: #69779f;
-            font-size: 9px;
+            color: #94a0c6;
+            font-size: var(--text-meta);
             text-align: center;
         }
         .update-timeline { display: grid; gap: 12px; }
@@ -1026,27 +1035,27 @@ $conn->close();
         .timeline-marker { display: grid; width: 38px; height: 38px; z-index: 1; place-items: center; border: 1px solid rgba(107, 154, 255, .32); border-radius: 12px; color: var(--blue-light); background: #111946; font-size: 18px; }
         .timeline-card { padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 15, 53, .42); }
         .timeline-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-        .timeline-change { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: #dbe4f8; font-size: 10px; font-weight: 700; }
-        .timeline-change i { color: #7182b2; font-size: 17px; }
-        .timeline-date { color: #7180a8; font-size: 8px; white-space: nowrap; }
-        .timeline-feedback { margin-top: 10px; color: #b8c2da; font-size: 10px; line-height: 1.75; overflow-wrap: anywhere; }
-        .timeline-empty { padding: 24px; border: 1px dashed var(--line-strong); border-radius: 13px; color: #7381a8; background: rgba(8, 15, 53, .3); font-size: 10px; text-align: center; }
+        .timeline-change { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: #dbe4f8; font-size: var(--text-label); font-weight: 700; }
+        .timeline-change i { color: #94a0c6; font-size: 17px; }
+        .timeline-date { color: #94a0c6; font-size: var(--text-meta); white-space: nowrap; }
+        .timeline-feedback { margin-top: 10px; color: #b8c2da; font-size: var(--text-body); line-height: 1.75; overflow-wrap: anywhere; }
+        .timeline-empty { padding: 24px; border: 1px dashed var(--line-strong); border-radius: 13px; color: #94a0c6; background: rgba(8, 15, 53, .3); font-size: var(--text-ui); text-align: center; }
         .status-update-card { align-items: flex-start; }
         .status-copy { max-width: 370px; align-items: flex-start; }
         .status-form { display: grid; width: min(570px, 100%); grid-template-columns: minmax(170px, 1fr) auto; gap: 9px; }
         .feedback-field { grid-column: 1 / -1; }
-        .feedback-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; color: #cbd3e8; font-size: 9px; font-weight: 600; }
-        .feedback-label span { color: #7280a8; font-size: 8px; font-weight: 400; }
-        .feedback-textarea { width: 100%; min-height: 112px; padding: 12px; resize: vertical; border: 1px solid var(--line-strong); border-radius: 11px; outline: 0; color: #fff; background: rgba(8, 15, 53, .68); font-size: 10px; line-height: 1.7; }
-        .feedback-textarea::placeholder { color: #5f6c94; }
+        .feedback-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; color: #cbd3e8; font-size: var(--text-label); font-weight: 600; }
+        .feedback-label span { color: #94a0c6; font-size: var(--text-meta); font-weight: 400; }
+        .feedback-textarea { width: 100%; min-height: 112px; padding: 12px; resize: vertical; border: 1px solid var(--line-strong); border-radius: 11px; outline: 0; color: #fff; background: rgba(8, 15, 53, .68); font-size: var(--text-body); line-height: 1.7; }
+        .feedback-textarea::placeholder { color: #94a0c6; }
         .feedback-textarea:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(107, 154, 255, .09); }
-        .form-error { grid-column: 1 / -1; padding: 10px 12px; border: 1px solid rgba(251, 113, 133, .35); border-radius: 10px; color: #fecdd3; background: rgba(251, 113, 133, .08); font-size: 9px; }
+        .form-error { grid-column: 1 / -1; padding: 10px 12px; border: 1px solid rgba(251, 113, 133, .35); border-radius: 10px; color: #fecdd3; background: rgba(251, 113, 133, .08); font-size: var(--text-ui); }
         .assignment-success { border-color: rgba(107, 154, 255, .38); color: #dbe7ff; background: rgba(51, 117, 245, .11); }
         .assignment-card { display: grid; gap: 20px; padding: 20px; border: 1px solid rgba(251, 191, 36, .28); border-radius: 15px; background: linear-gradient(135deg, rgba(245, 158, 11, .08), rgba(51, 117, 245, .06)); }
         .assignment-card .status-copy { max-width: none; }
         .assignment-card .status-copy > i { color: #fde68a; background: linear-gradient(145deg, #f59e0b, #d97706); }
         .assignment-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-        .assignment-select { width: 100%; height: 44px; padding: 0 35px 0 12px; border: 1px solid var(--line-strong); border-radius: 11px; outline: 0; color: #fff; background: rgba(8, 15, 53, .68); font-size: 10px; cursor: pointer; }
+        .assignment-select { width: 100%; height: 44px; padding: 0 35px 0 12px; border: 1px solid var(--line-strong); border-radius: 11px; outline: 0; color: #fff; background: rgba(8, 15, 53, .68); font-size: var(--text-control); cursor: pointer; }
         .assignment-select:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(107, 154, 255, .09); }
         .assignment-select option { color: #101741; background: #fff; }
         .assignment-note-field { grid-column: 1 / -1; }
@@ -1085,6 +1094,7 @@ $conn->close();
 </head>
 <body class="report-details-page">
     <main class="report-page-shell">
+        <?php echo demoAdminBanner(); ?>
         <header class="report-header">
             <div class="header-left">
                 <a class="back-button" href="<?php echo e($backPage); ?>" aria-label="Return to reports">
@@ -1439,7 +1449,7 @@ $conn->close();
         <?php endif; ?>
 
         <footer class="page-footer">
-            &copy; <?php echo date('Y'); ?> AI City Guardian. Case information is visible only to authorized users.
+            &copy; <?php echo date('Y'); ?> AI City Guardian. This is an open demo: submitted reports can be viewed by anyone.
         </footer>
     </main>
     <?php if ($isNationalAdmin): ?>

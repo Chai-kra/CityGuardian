@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/adminAccess.php';
 
 if (!isset($_SESSION['id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     header('Location: LogIn.php');
@@ -723,6 +724,7 @@ $conn->close();
     rel="stylesheet"
 >
 
+<link rel="stylesheet" href="../css/type.css?v=2">
 <style>
 
 :root {
@@ -826,7 +828,7 @@ select:focus-visible {
 
     font-size: 20px;
     font-weight: 700;
-    letter-spacing: -.04em;
+    letter-spacing: -.03em;
 }
 
 .brand-mark {
@@ -857,9 +859,9 @@ select:focus-visible {
 .nav-label {
     padding: 8px 12px 10px;
 
-    color: #7180aa;
+    color: #94a0c6;
 
-    font-size: 10px;
+    font-size: var(--text-meta);
     font-weight: 700;
 
     letter-spacing: .16em;
@@ -887,7 +889,7 @@ select:focus-visible {
 
     color: #b5bfdc;
 
-    font-size: 14px;
+    font-size: var(--text-ui);
     font-weight: 600;
 
     transition: .18s ease;
@@ -950,13 +952,13 @@ select:focus-visible {
 
     margin: 7px 0 4px;
 
-    font-size: 12px;
+    font-size: var(--text-ui);
 }
 
 .sidebar-note p {
-    color: #7e8bb1;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-label);
     line-height: 1.6;
 }
 
@@ -1043,12 +1045,12 @@ select:focus-visible {
 }
 
 .profile-copy strong {
-    font-size: 11px;
+    font-size: var(--text-ui);
 }
 
 .profile-copy small {
-    color: #7f8db4;
-    font-size: 8px;
+    color: #94a0c6;
+    font-size: var(--text-meta);
 }
 
 .profile-menu {
@@ -1089,7 +1091,7 @@ select:focus-visible {
 
     color: #f7b5bf;
 
-    font-size: 10px;
+    font-size: var(--text-label);
     font-weight: 600;
 }
 
@@ -1160,7 +1162,7 @@ select:focus-visible {
 
     color: var(--blue-light);
 
-    font-size: 9px;
+    font-size: var(--text-meta);
     font-weight: 700;
 
     letter-spacing: .15em;
@@ -1171,7 +1173,7 @@ select:focus-visible {
 .page-header h1 {
     font-size: clamp(24px,3vw,35px);
 
-    letter-spacing: -.045em;
+    letter-spacing: -.03em;
 }
 
 .page-header p {
@@ -1179,7 +1181,7 @@ select:focus-visible {
 
     color: var(--muted);
 
-    font-size: 11px;
+    font-size: var(--text-ui);
 }
 
 /* SUMMARY */
@@ -1293,7 +1295,7 @@ select:focus-visible {
 
     color: #8996b9;
 
-    font-size: 9px;
+    font-size: var(--text-meta);
 }
 
 /* FILTER */
@@ -1336,7 +1338,7 @@ select:focus-visible {
     top: 50%;
     left: 13px;
 
-    color: #7482aa;
+    color: #94a0c6;
 
     font-size: 18px;
 
@@ -1362,7 +1364,7 @@ select:focus-visible {
 
     color-scheme: dark;
 
-    font-size: 10px;
+    font-size: var(--text-control);
 }
 
 .filter-input {
@@ -1378,7 +1380,7 @@ select:focus-visible {
 }
 
 .filter-input::placeholder {
-    color: #5f6c94;
+    color: #94a0c6;
 }
 
 .filter-input:focus,
@@ -1406,7 +1408,7 @@ select:focus-visible {
 
     border-radius: 11px;
 
-    font-size: 10px;
+    font-size: var(--text-ui);
     font-weight: 700;
 }
 
@@ -1478,9 +1480,9 @@ select:focus-visible {
 .department-banner span {
     display: block;
 
-    color: #8090ba;
+    color: #94a0c6;
 
-    font-size: 8px;
+    font-size: var(--text-meta);
     font-weight: 700;
 
     text-transform: uppercase;
@@ -1491,7 +1493,7 @@ select:focus-visible {
 
     margin-top: 2px;
 
-    font-size: 11px;
+    font-size: var(--text-ui);
 }
 
 .department-scope {
@@ -1499,9 +1501,9 @@ select:focus-visible {
 
     margin-top: 4px;
 
-    color: #7180a9;
+    color: #94a0c6;
 
-    font-size: 8px;
+    font-size: var(--text-meta);
 }
 
 /* MAP */
@@ -1538,21 +1540,21 @@ select:focus-visible {
 }
 
 .map-heading h2 {
-    font-size: 15px;
+    font-size: var(--text-title);
 }
 
 .map-heading p {
     margin-top: 3px;
 
-    color: #7f8db4;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-ui);
 }
 
 .map-count {
-    color: #8190b6;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-meta);
 }
 
 #reportsMap {
@@ -1601,21 +1603,21 @@ select:focus-visible {
 }
 
 .section-heading h2 {
-    font-size: 15px;
+    font-size: var(--text-title);
 }
 
 .section-heading p {
     margin-top: 3px;
 
-    color: #7f8db4;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-ui);
 }
 
 .result-count {
-    color: #8190b6;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-meta);
 }
 
 .case-sections {
@@ -1686,7 +1688,7 @@ select:focus-visible {
 .section-toggle-copy strong {
     display: block;
 
-    font-size: 12px;
+    font-size: var(--text-ui);
 }
 
 .section-toggle-copy small {
@@ -1694,9 +1696,9 @@ select:focus-visible {
 
     margin-top: 2px;
 
-    color: #7685ad;
+    color: #94a0c6;
 
-    font-size: 8px;
+    font-size: var(--text-label);
 }
 
 .case-count {
@@ -1719,12 +1721,12 @@ select:focus-visible {
     background:
         rgba(255,255,255,.04);
 
-    font-size: 9px;
+    font-size: var(--text-meta);
     font-weight: 700;
 }
 
 .section-toggle > i {
-    color: #7e8cb2;
+    color: #94a0c6;
 
     font-size: 20px;
 
@@ -1787,7 +1789,7 @@ select:focus-visible {
 
     place-items: center;
 
-    color: #596990;
+    color: #94a0c6;
 
     background: #080f35;
 
@@ -1821,9 +1823,9 @@ select:focus-visible {
 
     gap: 9px;
 
-    color: #7180a9;
+    color: #94a0c6;
 
-    font-size: 8px;
+    font-size: var(--text-meta);
     font-weight: 700;
 
     text-transform: uppercase;
@@ -1832,7 +1834,7 @@ select:focus-visible {
 .case-title {
     margin-top: 9px;
 
-    font-size: 12px;
+    font-size: var(--text-title);
 
     line-height: 1.45;
 }
@@ -1850,7 +1852,7 @@ select:focus-visible {
 
     color: #98a4c3;
 
-    font-size: 8px;
+    font-size: var(--text-label);
 
     line-height: 1.5;
 }
@@ -1860,7 +1862,7 @@ select:focus-visible {
 
     color: var(--blue-light);
 
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .case-branch {
@@ -1875,7 +1877,7 @@ select:focus-visible {
 
     color: #9eb7f1;
 
-    font-size: 8px;
+    font-size: var(--text-label);
 
     line-height: 1.5;
 }
@@ -1885,7 +1887,7 @@ select:focus-visible {
 
     color: var(--green);
 
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .case-description {
@@ -1899,7 +1901,7 @@ select:focus-visible {
 
     color: #b6c0da;
 
-    font-size: 8px;
+    font-size: var(--text-ui);
 
     line-height: 1.65;
 
@@ -1916,9 +1918,9 @@ select:focus-visible {
 
     overflow: hidden;
 
-    color: #7483ab;
+    color: #94a0c6;
 
-    font-size: 8px;
+    font-size: var(--text-label);
 
     line-height: 1.55;
 
@@ -1944,7 +1946,7 @@ select:focus-visible {
 
     border-radius: 999px;
 
-    font-size: 8px;
+    font-size: var(--text-meta);
     font-weight: 700;
 
     text-transform: capitalize;
@@ -1991,7 +1993,7 @@ select:focus-visible {
     background:
         rgba(51,117,245,.12);
 
-    font-size: 8px;
+    font-size: var(--text-label);
     font-weight: 700;
 }
 
@@ -2021,16 +2023,16 @@ select:focus-visible {
     background:
         rgba(51,117,245,.12);
 
-    font-size: 8px;
+    font-size: var(--text-meta);
     font-weight: 700;
 }
 
 .no-reports {
     padding: 28px 15px 14px;
 
-    color: #7482a8;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-meta);
 
     text-align: center;
 }
@@ -2105,9 +2107,9 @@ select:focus-visible {
 .modal-header p {
     margin-top: 3px;
 
-    color: #7f8db4;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-ui);
 }
 
 .modal-close {
@@ -2199,7 +2201,7 @@ select:focus-visible {
 
     place-items: center;
 
-    color: #596990;
+    color: #94a0c6;
 
     font-size: 24px;
 }
@@ -2211,7 +2213,7 @@ select:focus-visible {
 .submission-info strong {
     display: block;
 
-    font-size: 11px;
+    font-size: var(--text-ui);
 }
 
 .submission-info span {
@@ -2221,7 +2223,7 @@ select:focus-visible {
 
     color: #8996b9;
 
-    font-size: 8px;
+    font-size: var(--text-meta);
 }
 
 .submission-info p {
@@ -2233,7 +2235,7 @@ select:focus-visible {
 
     color: #b7c2dd;
 
-    font-size: 8px;
+    font-size: var(--text-ui);
 
     line-height: 1.5;
 
@@ -2264,7 +2266,7 @@ select:focus-visible {
 
     border-radius: 8px;
 
-    font-size: 8px;
+    font-size: var(--text-label);
     font-weight: 700;
 
     white-space: nowrap;
@@ -2310,9 +2312,9 @@ select:focus-visible {
     border-top:
         1px solid rgba(151,166,210,.11);
 
-    color: #69779f;
+    color: #94a0c6;
 
-    font-size: 9px;
+    font-size: var(--text-meta);
 
     text-align: center;
 }
@@ -2635,6 +2637,8 @@ select:focus-visible {
 </header>
 
 <main>
+
+<?php echo demoAdminBanner(); ?>
 
 <!-- FILTERS -->
 
